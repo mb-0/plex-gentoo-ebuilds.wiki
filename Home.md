@@ -1,11 +1,12 @@
 Welcome to the plex-gentoo-ebuilds wiki!
 
-##Example nginx reverse proxy configuration
+## Example nginx reverse proxy configuration
 The following config is a plex in subdir ssl reverse proxy nginx example (one I use).
 `     server {
                 listen 80;
                 listen 443 ssl;
                 server_name plex.pvt
+                root /home/plexdir
 
                 # ssl
                 ssl_certificate /home/plexdir/plex.pvt.crt;
@@ -23,7 +24,7 @@ The following config is a plex in subdir ssl reverse proxy nginx example (one I 
                 access_log /home/plexdir/plex.access main;
                 error_log /home/plexdir/plex.errors;
 
-### PLEX
+        # plex top locations
         location ~ ^/(\?(?:.*)(X-Plex-Device=)|web|video|photo|library|web|status|system|updater|clients|:|playQueues)(.*) {
             proxy_pass http://localhost:32400;
             proxy_redirect  http://localhost:32400 /;
@@ -41,7 +42,7 @@ The following config is a plex in subdir ssl reverse proxy nginx example (one I 
             proxy_read_timeout 36000s;
             proxy_pass_request_headers on;
         }
-
+        # plex subdir
         location /plex {
             if ($scheme = 'http') {
                rewrite ^ https://$host$request_uri? permanent;
@@ -59,6 +60,7 @@ The following config is a plex in subdir ssl reverse proxy nginx example (one I 
             proxy_read_timeout 36000s;
             proxy_pass_request_headers on;
         }
+        # root anything not plex
         location / {
             allow 192.168.1.0/24;
             allow 127.0.0.1;
