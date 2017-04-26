@@ -67,7 +67,7 @@ The following config is a plex in subdir ssl reverse proxy nginx example (one I 
 
         # root anything not plex
         location / {
-            allow 192.168.1.0/24;
+            allow 192.168.0.0/24;
             allow 127.0.0.1;
             deny all;
 
