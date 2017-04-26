@@ -76,8 +76,8 @@ The following config is a plex in subdir ssl reverse proxy nginx example (one I 
                 proxy_pass http://localhost:32400;
             }
         }
-   }
-}
+        }
+
 
 
 
