@@ -3,7 +3,6 @@ Welcome to the plex-gentoo-ebuilds wiki!
 ## Example nginx reverse proxy configuration
 The following config is a plex in subdir ssl reverse proxy nginx example (one I use).
 
-`
 
       # nginx conf, ssl, reverse proxy.
       server {
