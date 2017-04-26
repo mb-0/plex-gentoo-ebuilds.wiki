@@ -23,7 +23,7 @@ The following config is a plex in subdir ssl reverse proxy nginx example (one I 
                 access_log /home/plexdir/plex.access main;
                 error_log /home/plexdir/plex.errors;
 
-`### PLEX
+### PLEX
         location ~ ^/(\?(?:.*)(X-Plex-Device=)|web|video|photo|library|web|status|system|updater|clients|:|playQueues)(.*) {
             proxy_pass http://localhost:32400;
             proxy_redirect  http://localhost:32400 /;
@@ -73,4 +73,4 @@ The following config is a plex in subdir ssl reverse proxy nginx example (one I 
             }
         }
 
-}
+}`
