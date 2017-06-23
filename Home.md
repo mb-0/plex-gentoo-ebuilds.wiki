@@ -1,5 +1,10 @@
 Welcome to the plex-gentoo-ebuilds wiki!
 
+## Branches
+- master is kept for default & compat, merging in plexpublic (well, that's the plan at least).
+- plexpublic only public releases here, use this (or master) when you're not a plexpass subscriber.
+- plexpass only plexpass releases here, and those public that == for plexpass and public users.
+
 ## Example nginx reverse proxy configuration
 The following config is a plex in subdir ssl reverse proxy nginx example (one I use), e.g. https://plex.pvt/plex
 
